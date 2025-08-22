@@ -150,8 +150,20 @@ export function PcBuilder() {
 
   useEffect(() => {
     if (selectedBrand) {
-      form.resetField("generation", { defaultValue: '' });
-      form.resetField("processor", { defaultValue: '' });
+      form.reset({
+        processorBrand: selectedBrand,
+        generation: '',
+        processor: '',
+        caseType: form.getValues('caseType'),
+        ...(selectedBrand === 'Apple' ? {
+          refreshRate: '60Hz',
+          speed: 'Standard',
+        } : {
+          ramSize: 16,
+          storageType: 'SSD',
+          graphicsCard: 'None'
+        })
+      });
     }
   }, [selectedBrand, form]);
 

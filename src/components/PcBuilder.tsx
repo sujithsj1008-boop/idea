@@ -23,7 +23,7 @@ const formSchema = z.object({
   processorBrand: z.enum(['Intel', 'Ryzen'], { required_error: "Please select a brand." }),
   generation: z.string({ required_error: "Please select a generation." }).min(1, "Please select a generation."),
   processor: z.string({ required_error: "Please select a processor." }).min(1, "Please select a processor."),
-  ramSize: z.coerce.number().min(4, "Minimum 4GB of RAM.").max(128, "Maximum 128GB of RAM."),
+  ramSize: z.coerce.number().min(1, "Minimum 1GB of RAM.").max(128, "Maximum 128GB of RAM."),
   caseType: z.enum(['Mid Tower', 'Full Tower', 'Mini ITX'], { required_error: "Please select a case type." }),
   storageType: z.enum(['SSD', 'HDD'], { required_error: "Please select a storage type." }),
   graphicsCard: z.string().optional(),
@@ -211,7 +211,20 @@ export function PcBuilder() {
                     <FormItem>
                       <FormLabel>RAM Size (GB)</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="e.g., 16" {...field} />
+                        <Input
+                          type="number"
+                          placeholder="e.g., 16"
+                          {...field}
+                          onChange={e => {
+                            const value = e.target.valueAsNumber;
+                            if (isNaN(value) || value >= 1) {
+                               field.onChange(value);
+                            } else {
+                               field.onChange(1);
+                            }
+                          }}
+                          min="1"
+                        />
                       </FormControl>
                        <FormDescription>
                         Price: ₹{RAM_PRICE_PER_GB}/GB

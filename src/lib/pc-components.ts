@@ -3,6 +3,7 @@ import type { ProcessorOption, ComponentOption } from './types';
 export const PROCESSOR_BRANDS: ComponentOption[] = [
   { value: 'Intel', label: 'Intel', price: 0 },
   { value: 'Ryzen', label: 'AMD Ryzen', price: 0 },
+  { value: 'Apple', label: 'Apple Silicon', price: 0 },
 ];
 
 export const PROCESSORS: ProcessorOption[] = [
@@ -16,6 +17,9 @@ export const PROCESSORS: ProcessorOption[] = [
   { value: 'AMD Ryzen 9 5900X', label: 'AMD Ryzen 9 5900X', price: 37350, brand: 'Ryzen', generation: '5000 Series' },
   { value: 'AMD Ryzen 5 7600X', label: 'AMD Ryzen 5 7600X', price: 19920, brand: 'Ryzen', generation: '7000 Series' },
   { value: 'AMD Ryzen 7 7700X', label: 'AMD Ryzen 7 7700X', price: 32370, brand: 'Ryzen', generation: '7000 Series' },
+  { value: 'Apple M1', label: 'Apple M1', price: 28000, brand: 'Apple', generation: 'M1' },
+  { value: 'Apple M2', label: 'Apple M2', price: 42000, brand: 'Apple', generation: 'M2' },
+  { value: 'Apple M3', label: 'Apple M3', price: 55000, brand: 'Apple', generation: 'M3' },
 ];
 
 export const CASES: ComponentOption[] = [

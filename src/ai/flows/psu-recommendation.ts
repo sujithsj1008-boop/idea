@@ -12,8 +12,8 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const RecommendPsuInputSchema = z.object({
-  processorBrand: z.enum(['Intel', 'Ryzen']).describe('The brand of the processor.'),
-  generation: z.string().describe('The generation of the processor (e.g., Intel 10th Gen, Ryzen 5000 series).'),
+  processorBrand: z.enum(['Intel', 'Ryzen', 'Apple']).describe('The brand of the processor.'),
+  generation: z.string().describe('The generation of the processor (e.g., Intel 10th Gen, Ryzen 5000 series, Apple M1).'),
   ramSize: z.string().describe('The size of the RAM (e.g., 8GB, 16GB, 32GB).'),
   caseType: z.enum(['Mid Tower', 'Full Tower', 'Mini ITX']).describe('The type of the housing/case.'),
   graphicsCard: z.string().optional().describe('The graphics card (optional).'),
@@ -35,6 +35,7 @@ const prompt = ai.definePrompt({
   input: {schema: RecommendPsuInputSchema},
   output: {schema: RecommendPsuOutputSchema},
   prompt: `You are an expert PC builder. Based on the selected components, recommend an appropriate PSU wattage for the PC build.
+  If the processor is an Apple chip, note that it is very power efficient and recommend a lower wattage PSU accordingly.
 
   Consider the following components:
   Processor Brand: {{{processorBrand}}}

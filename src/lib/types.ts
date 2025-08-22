@@ -5,7 +5,7 @@ export interface ComponentOption {
 }
 
 export interface ProcessorOption extends ComponentOption {
-  brand: 'Intel' | 'Ryzen';
+  brand: 'Intel' | 'Ryzen' | 'Apple';
   generation: string;
 }
 

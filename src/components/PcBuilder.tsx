@@ -20,7 +20,7 @@ import { Cpu, HardDrive, MemoryStick, PcCase as CaseIcon, Video, Zap, IndianRupe
 import type { ComponentOption } from "@/lib/types"
 
 const formSchema = z.object({
-  processorBrand: z.enum(['Intel', 'Ryzen'], { required_error: "Please select a brand." }),
+  processorBrand: z.enum(['Intel', 'Ryzen', 'Apple'], { required_error: "Please select a brand." }),
   generation: z.string({ required_error: "Please select a generation." }).min(1, "Please select a generation."),
   processor: z.string({ required_error: "Please select a processor." }).min(1, "Please select a processor."),
   ramSize: z.coerce.number().min(1, "Minimum 1GB of RAM.").max(128, "Maximum 128GB of RAM."),
@@ -48,7 +48,7 @@ export function PcBuilder() {
 
   const watchedValues = form.watch();
 
-  const { processor, ramSize, caseType, storageType, graphicsCard } = watchedValues;
+  const { processor, ramSize, caseType, storageType, graphicsCard, processorBrand } = watchedValues;
   const selectedProcessor = useMemo(() => ALL_COMPONENTS.find(c => c.value === processor), [processor]);
   const selectedCase = useMemo(() => ALL_COMPONENTS.find(c => c.value === caseType), [caseType]);
   const selectedStorage = useMemo(() => ALL_COMPONENTS.find(c => c.value === storageType), [storageType]);
@@ -136,6 +136,8 @@ export function PcBuilder() {
     { icon: CaseIcon, ...selectedCase },
   ].filter(item => item && item.price > 0 || item.value === 'ram');
 
+  const isApple = processorBrand === 'Apple';
+
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
@@ -171,10 +173,10 @@ export function PcBuilder() {
                   name="generation"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Generation</FormLabel>
+                      <FormLabel>{isApple ? "Chip Version" : "Generation"}</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value} disabled={!selectedBrand}>
                         <FormControl>
-                          <SelectTrigger><SelectValue placeholder="Select a generation" /></SelectTrigger>
+                          <SelectTrigger><SelectValue placeholder={isApple ? "Select a chip version" : "Select a generation"} /></SelectTrigger>
                         </FormControl>
                         <SelectContent>
                           {generations.map(gen => <SelectItem key={gen.value} value={gen.value}>{gen.label}</SelectItem>)}
@@ -190,10 +192,10 @@ export function PcBuilder() {
                 name="processor"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Processor Model</FormLabel>
+                    <FormLabel>{isApple ? "Chip" : "Processor Model"}</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value} disabled={!selectedGeneration}>
                       <FormControl>
-                        <SelectTrigger><SelectValue placeholder="Select a processor" /></SelectTrigger>
+                        <SelectTrigger><SelectValue placeholder={isApple ? "Select a chip" : "Select a processor"} /></SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         {availableProcessors.map(proc => <SelectItem key={proc.value} value={proc.value}>{proc.label} (+₹{proc.price})</SelectItem>)}
@@ -259,7 +261,7 @@ export function PcBuilder() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Graphics Card</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isApple}>
                         <FormControl>
                           <SelectTrigger><SelectValue placeholder="Select a graphics card" /></SelectTrigger>
                         </FormControl>
@@ -267,6 +269,7 @@ export function PcBuilder() {
                           {GRAPHICS_CARDS.map(gpu => <SelectItem key={gpu.value} value={gpu.value}>{gpu.label} (+₹{gpu.price})</SelectItem>)}
                         </SelectContent>
                       </Select>
+                      {isApple && <FormDescription>Apple silicon has integrated graphics.</FormDescription>}
                       <FormMessage />
                     </FormItem>
                   )}

@@ -16,7 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/components/ui/separator"
 import { useToast } from "@/hooks/use-toast"
 import { ALL_COMPONENTS, PROCESSORS, PROCESSOR_BRANDS, CASES, GRAPHICS_CARDS, STORAGE_TYPES } from "@/lib/pc-components"
-import { Cpu, HardDrive, MemoryStick, PcCase as CaseIcon, Video, Zap, DollarSign, Loader2, Sparkles } from "lucide-react"
+import { Cpu, HardDrive, MemoryStick, PcCase as CaseIcon, Video, Zap, IndianRupee, Loader2, Sparkles } from "lucide-react"
 import type { ComponentOption } from "@/lib/types"
 
 const formSchema = z.object({
@@ -30,7 +30,7 @@ const formSchema = z.object({
 });
 
 type FormValues = z.infer<typeof formSchema>;
-const RAM_PRICE_PER_GB = 4;
+const RAM_PRICE_PER_GB = 332;
 
 export function PcBuilder() {
   const [totalCost, setTotalCost] = useState(0);
@@ -196,7 +196,7 @@ export function PcBuilder() {
                         <SelectTrigger><SelectValue placeholder="Select a processor" /></SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {availableProcessors.map(proc => <SelectItem key={proc.value} value={proc.value}>{proc.label} (+${proc.price})</SelectItem>)}
+                        {availableProcessors.map(proc => <SelectItem key={proc.value} value={proc.value}>{proc.label} (+₹{proc.price})</SelectItem>)}
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -214,7 +214,7 @@ export function PcBuilder() {
                         <Input type="number" placeholder="e.g., 16" {...field} />
                       </FormControl>
                        <FormDescription>
-                        Price: ${RAM_PRICE_PER_GB}/GB
+                        Price: ₹{RAM_PRICE_PER_GB}/GB
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
@@ -231,7 +231,7 @@ export function PcBuilder() {
                           <SelectTrigger><SelectValue placeholder="Select storage type" /></SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {STORAGE_TYPES.map(s => <SelectItem key={s.value} value={s.value}>{s.label} (+${s.price})</SelectItem>)}
+                          {STORAGE_TYPES.map(s => <SelectItem key={s.value} value={s.value}>{s.label} (+₹{s.price})</SelectItem>)}
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -251,7 +251,7 @@ export function PcBuilder() {
                           <SelectTrigger><SelectValue placeholder="Select a graphics card" /></SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {GRAPHICS_CARDS.map(gpu => <SelectItem key={gpu.value} value={gpu.value}>{gpu.label} (+${gpu.price})</SelectItem>)}
+                          {GRAPHICS_CARDS.map(gpu => <SelectItem key={gpu.value} value={gpu.value}>{gpu.label} (+₹{gpu.price})</SelectItem>)}
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -269,7 +269,7 @@ export function PcBuilder() {
                           <SelectTrigger><SelectValue placeholder="Select a case type" /></SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                           {CASES.map(c => <SelectItem key={c.value} value={c.value}>{c.label} (+${c.price})</SelectItem>)}
+                           {CASES.map(c => <SelectItem key={c.value} value={c.value}>{c.label} (+₹{c.price})</SelectItem>)}
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -305,7 +305,7 @@ export function PcBuilder() {
                         <item.icon className="h-6 w-6 text-accent" />
                         <span className="text-sm">{item.label}</span>
                       </div>
-                      <span className="text-sm font-medium">${item.price}</span>
+                      <span className="text-sm font-medium">₹{item.price}</span>
                     </motion.div>
                    )
                 ))}
@@ -340,7 +340,7 @@ export function PcBuilder() {
         </CardContent>
         <CardFooter className="bg-muted/30 p-6 mt-auto">
             <div className="flex items-center justify-between w-full">
-                <span className="text-lg font-bold font-headline text-accent flex items-center gap-2"><DollarSign className="h-5 w-5" />Total Cost</span>
+                <span className="text-lg font-bold font-headline text-accent flex items-center gap-2"><IndianRupee className="h-5 w-5" />Total Cost</span>
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={totalCost}
@@ -350,7 +350,7 @@ export function PcBuilder() {
                     transition={{ duration: 0.2 }}
                     className="text-2xl font-bold text-right"
                   >
-                    ${totalCost.toFixed(2)}
+                    ₹{totalCost.toFixed(2)}
                   </motion.span>
                 </AnimatePresence>
             </div>
@@ -359,5 +359,3 @@ export function PcBuilder() {
     </div>
   )
 }
-
-    

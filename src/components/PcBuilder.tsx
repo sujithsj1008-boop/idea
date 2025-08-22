@@ -16,7 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/components/ui/separator"
 import { useToast } from "@/hooks/use-toast"
 import { ALL_COMPONENTS, PROCESSORS, PROCESSOR_BRANDS, CASES, GRAPHICS_CARDS, STORAGE_TYPES } from "@/lib/pc-components"
-import { Cpu, HardDrive, MemoryStick, Case as CaseIcon, Video, Zap, DollarSign, Loader2, Sparkles } from "lucide-react"
+import { Cpu, HardDrive, MemoryStick, PcCase as CaseIcon, Video, Zap, DollarSign, Loader2, Sparkles } from "lucide-react"
 import type { ComponentOption } from "@/lib/types"
 
 const formSchema = z.object({
@@ -359,3 +359,5 @@ export function PcBuilder() {
     </div>
   )
 }
+
+    

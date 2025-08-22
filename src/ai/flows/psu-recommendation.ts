@@ -14,10 +14,12 @@ import {z} from 'genkit';
 const RecommendPsuInputSchema = z.object({
   processorBrand: z.enum(['Intel', 'Ryzen', 'Apple']).describe('The brand of the processor.'),
   generation: z.string().describe('The generation of the processor (e.g., Intel 10th Gen, Ryzen 5000 series, Apple M1).'),
-  ramSize: z.string().describe('The size of the RAM (e.g., 8GB, 16GB, 32GB).'),
+  ramSize: z.string().optional().describe('The size of the RAM (e.g., 8GB, 16GB, 32GB).'),
   caseType: z.enum(['Mid Tower', 'Full Tower', 'Mini ITX']).describe('The type of the housing/case.'),
   graphicsCard: z.string().optional().describe('The graphics card (optional).'),
-  storageType: z.enum(['SSD', 'HDD']).describe('The type of storage.'),
+  storageType: z.enum(['SSD', 'HDD']).optional().describe('The type of storage.'),
+  refreshRate: z.string().optional().describe('The refresh rate of the display (for Apple builds).'),
+  speed: z.string().optional().describe('The speed profile (for Apple builds).'),
 });
 export type RecommendPsuInput = z.infer<typeof RecommendPsuInputSchema>;
 
@@ -44,6 +46,8 @@ const prompt = ai.definePrompt({
   Case Type: {{{caseType}}}
   Graphics Card: {{{graphicsCard}}}
   Storage Type: {{{storageType}}}
+  Refresh Rate: {{{refreshRate}}}
+  Speed: {{{speed}}}
 
   Provide a recommendation for the PSU wattage, considering that a safety margin is preferred to ensure stable operation and future upgrades.
   Do not include the phrase "PSU Wattage Recommendation:" in the message, just the wattage (e.g. 650W).`,

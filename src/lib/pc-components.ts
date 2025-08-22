@@ -1,4 +1,4 @@
-import type { ProcessorOption, ComponentOption } from './types';
+import type { ComponentOption, ProcessorOption } from './types';
 
 export const PROCESSOR_BRANDS: ComponentOption[] = [
   { value: 'Intel', label: 'Intel', price: 0 },
@@ -43,9 +43,22 @@ export const STORAGE_TYPES: ComponentOption[] = [
   { value: 'HDD', label: 'HDD (Hard Disk Drive)', price: 2490 },
 ];
 
+export const REFRESH_RATES: ComponentOption[] = [
+    { value: '60Hz', label: '60Hz', price: 0 },
+    { value: '120Hz', label: '120Hz ProMotion', price: 8300 },
+];
+
+export const SPEEDS: ComponentOption[] = [
+    { value: 'Standard', label: 'Standard', price: 0 },
+    { value: 'Ludicrous', label: 'Ludicrous Speed', price: 16600 },
+];
+
+
 export const ALL_COMPONENTS: ComponentOption[] = [
   ...PROCESSORS,
   ...CASES,
   ...GRAPHICS_CARDS,
   ...STORAGE_TYPES,
+  ...REFRESH_RATES,
+  ...SPEEDS,
 ];

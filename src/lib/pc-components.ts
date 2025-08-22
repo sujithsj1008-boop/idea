@@ -20,6 +20,7 @@ export const PROCESSORS: ProcessorOption[] = [
   { value: 'Apple M1', label: 'Apple M1', price: 28000, brand: 'Apple', generation: 'M1' },
   { value: 'Apple M2', label: 'Apple M2', price: 42000, brand: 'Apple', generation: 'M2' },
   { value: 'Apple M3', label: 'Apple M3', price: 55000, brand: 'Apple', generation: 'M3' },
+  { value: 'Apple M4', label: 'Apple M4', price: 70000, brand: 'Apple', generation: 'M4' },
 ];
 
 export const CASES: ComponentOption[] = [
